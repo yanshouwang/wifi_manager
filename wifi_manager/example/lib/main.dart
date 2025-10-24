@@ -14,14 +14,6 @@ void main() {
   runZonedGuarded(body, onError);
 }
 
-void body() {
-  runApp(const MyApp());
-}
-
-void onError(Object error, StackTrace stack) {
-  Logger.root.shout('Unhandled error', error, stack);
-}
-
 void onLogRecord(LogRecord record) {
   log(
     record.message,
@@ -33,6 +25,14 @@ void onLogRecord(LogRecord record) {
     error: record.error,
     stackTrace: record.stackTrace,
   );
+}
+
+void body() {
+  runApp(const MyApp());
+}
+
+void onError(Object error, StackTrace stack) {
+  Logger.root.shout('Unhandled error', error, stack);
 }
 
 class MyApp extends StatefulWidget {
@@ -53,8 +53,8 @@ class _MyAppState extends State<MyApp> {
         GoRoute(
           path: '/',
           builder: (context, state) => ViewModelBinding(
-            viewBuilder: () => const WifiView(),
-            viewModelBuilder: () => WifiViewModel(),
+            viewBuilder: () => const HomeView(),
+            viewModelBuilder: () => HomeViewModel(),
           ),
         ),
       ],

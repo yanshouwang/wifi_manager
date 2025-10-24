@@ -5,8 +5,9 @@ import 'package:logging/logging.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:wifi_manager/wifi_manager.dart';
 import 'package:wifi_manager_example/models.dart';
+import 'package:wifi_manager_example/util.dart';
 
-final class WifiViewModel extends ViewModel {
+final class HomeViewModel extends ViewModel {
   final WifiManager _wifiManager;
 
   bool _enabled;
@@ -25,7 +26,7 @@ final class WifiViewModel extends ViewModel {
   WifiInfoValue? get connectionInfo => _connectionInfo;
   DhcpInfoValue? get dhcpInfo => _dhcpInfo;
 
-  WifiViewModel()
+  HomeViewModel()
     : _wifiManager = WifiManager(),
       _enabled = false,
       _configuredNetworks = [],
@@ -122,7 +123,7 @@ final class WifiViewModel extends ViewModel {
       hiddenSSID: hiddenSSID,
       bssid: bssid,
       macAddress: macAddress,
-      ipAddress: ipAddress,
+      ipAddress: ipAddress.ipv4,
       linkSpeed: linkSpeed,
       frequency: frequency,
       rssi: rssi,
@@ -137,11 +138,11 @@ final class WifiViewModel extends ViewModel {
     final dns1 = await dhcpInfo.getDNS1();
     final dns2 = await dhcpInfo.getDNS2();
     return DhcpInfoValue(
-      ipAddress: ipAddress,
-      netmask: netmask,
-      gateway: gateway,
-      dns1: dns1,
-      dns2: dns2,
+      ipAddress: ipAddress.ipv4,
+      netmask: netmask.ipv4,
+      gateway: gateway.ipv4,
+      dns1: dns1.ipv4,
+      dns2: dns2.ipv4,
     );
   }
 }

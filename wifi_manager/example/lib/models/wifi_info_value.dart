@@ -1,12 +1,10 @@
-import 'package:wifi_manager_example/util.dart';
-
 class WifiInfoValue {
   final int networkId;
   final String ssid;
   final bool hiddenSSID;
   final String? bssid;
   final String macAddress;
-  final int ipAddress;
+  final String ipAddress;
   final int linkSpeed;
   final int frequency;
   final int rssi;
@@ -25,6 +23,6 @@ class WifiInfoValue {
 
   @override
   String toString() {
-    return 'WifiInfoValue[$networkId]: $ssid, $hiddenSSID, $bssid, $macAddress, ${ipAddress.ipv4}, $linkSpeed, $frequency, $rssi';
+    return 'WifiInfoValue[$networkId]: $ssid, $hiddenSSID, $bssid, $macAddress, $ipAddress, $linkSpeed, $frequency, $rssi';
   }
 }

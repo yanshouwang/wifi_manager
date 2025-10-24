@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:wifi_manager_example/view_models.dart';
 
-class WifiView extends StatelessWidget {
-  Logger get logger => Logger('WifiView');
+class HomeView extends StatelessWidget {
+  Logger get logger => Logger('HomeView');
 
-  const WifiView({super.key});
+  const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = ViewModel.of<WifiViewModel>(context);
+    final viewModel = ViewModel.of<HomeViewModel>(context);
     final enabled = viewModel.enabled;
     final configuredNetworks = viewModel.configuredNetworks;
     final connectionInfo = viewModel.connectionInfo;

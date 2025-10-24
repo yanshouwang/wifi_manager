@@ -1,1 +1,1 @@
-export 'views/wifi_view.dart';
+export 'views/home_view.dart';
